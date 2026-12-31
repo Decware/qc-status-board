@@ -1,0 +1,246 @@
+{
+  "note": "Fictional sample orders for local and unpublished-secret fallback. Names, order numbers, and dates are invented.",
+  "captured_at": "sample",
+  "orders": [
+    {
+      "id": 90001,
+      "customer": "Avery Q.",
+      "model": "SE84UFO2.1",
+      "status": "Testing",
+      "Last Modified Time": "2026-12-15 10:14:32",
+      "pages": ["amp_orders_new.php"]
+    },
+    {
+      "id": 90002,
+      "customer": "Blake N.",
+      "model": "SE34I.6",
+      "status": "Testing",
+      "Last Modified Time": "2026-12-15 16:47:34",
+      "pages": ["amp_orders_new.php"]
+    },
+    {
+      "id": 90003,
+      "customer": "Casey H.",
+      "model": "DYNAGRID-JR",
+      "status": "Testing",
+      "Last Modified Time": "2026-12-16 07:57:53",
+      "pages": ["accelerated_new.php"]
+    },
+    {
+      "id": 90004,
+      "customer": "Drew A.",
+      "model": "SE34I.6",
+      "status": "Testing",
+      "Last Modified Time": "2026-12-16 12:24:29",
+      "pages": ["amp_orders_new.php"]
+    },
+    {
+      "id": 90005,
+      "customer": "Ellis C.",
+      "model": "SE34I.6",
+      "status": "Testing",
+      "Last Modified Time": "2026-12-17 09:27:06",
+      "pages": ["amp_orders_new.php"]
+    },
+    {
+      "id": 90006,
+      "customer": "Finley G.",
+      "model": "SE84UFO2.1",
+      "status": "Testing",
+      "Last Modified Time": "2026-12-21 12:56:33",
+      "pages": ["amp_orders_new.php"]
+    },
+    {
+      "id": 90007,
+      "customer": "Gray D.",
+      "model": "SE84UFO25",
+      "status": "Testing",
+      "Last Modified Time": "2026-12-21 21:19:57",
+      "pages": ["amp_orders_new.php"]
+    },
+    {
+      "id": 90008,
+      "customer": "Harper W.",
+      "model": "ZP3",
+      "status": "Testing",
+      "Last Modified Time": "2026-12-23 14:46:28",
+      "pages": ["amp_orders_new.php"]
+    },
+    {
+      "id": 90009,
+      "customer": "Indigo R.",
+      "model": "TORII MK5",
+      "status": "Testing",
+      "Last Modified Time": "2026-12-28 10:00:04",
+      "pages": ["amp_orders_new.php"]
+    },
+    {
+      "id": 90010,
+      "customer": "Jules P.",
+      "model": "SE84UFO2.1",
+      "status": "Testing",
+      "Last Modified Time": "2026-12-28 12:40:36",
+      "pages": ["amp_orders_new.php"]
+    },
+    {
+      "id": 90011,
+      "customer": "Kai J.",
+      "model": "SE84UFO2.1",
+      "status": "Testing",
+      "Last Modified Time": "2026-12-29 00:21:38",
+      "pages": ["amp_orders_new.php"]
+    },
+    {
+      "id": 90012,
+      "customer": "Logan A.",
+      "model": "ZLC",
+      "status": "Testing",
+      "Last Modified Time": "2026-12-29 17:33:54",
+      "pages": ["accelerated_new.php"]
+    },
+    {
+      "id": 90013,
+      "customer": "Morgan K.",
+      "model": "ZSB",
+      "status": "Testing",
+      "Last Modified Time": "2026-12-30 10:29:38",
+      "pages": ["accelerated_new.php"]
+    },
+    {
+      "id": 90014,
+      "customer": "Noel L.",
+      "model": "SE34I.6",
+      "status": "Testing",
+      "Last Modified Time": "2026-12-30 11:28:43",
+      "pages": ["amp_orders_new.php"]
+    },
+    {
+      "id": 90015,
+      "customer": "Oakley D.",
+      "model": "ZROCK3",
+      "status": "Testing",
+      "Last Modified Time": "2026-12-30 15:27:27",
+      "pages": ["accelerated_new.php"]
+    },
+    {
+      "id": 90016,
+      "customer": "Parker S.",
+      "model": "ZROCK3",
+      "status": "Testing",
+      "Last Modified Time": "2026-12-30 21:51:32",
+      "pages": ["accelerated_new.php"]
+    },
+    {
+      "id": 90017,
+      "customer": "Quinn M.",
+      "model": "SE34I.6",
+      "status": "Testing",
+      "Last Modified Time": "2026-12-30 21:51:42",
+      "pages": ["fastship_new.php"]
+    },
+    {
+      "id": 90018,
+      "customer": "Riley H.",
+      "model": "ZBIT2",
+      "status": "Quality Control",
+      "Last Modified Time": "2026-12-28 12:40:48",
+      "pages": ["accelerated_new.php"]
+    },
+    {
+      "id": 90019,
+      "customer": "Sawyer E.",
+      "model": "TABOO MK4",
+      "status": "Quality Control",
+      "Last Modified Time": "2026-12-29 16:52:20",
+      "pages": ["amp_orders_new.php"]
+    },
+    {
+      "id": 90020,
+      "customer": "Tatum K.",
+      "model": "SE84UFO2.1",
+      "status": "Quality Control",
+      "Last Modified Time": "2026-12-29 16:52:32",
+      "pages": ["amp_orders_new.php"]
+    },
+    {
+      "id": 90021,
+      "customer": "Umber F.",
+      "model": "ZSB",
+      "status": "Quality Control",
+      "Last Modified Time": "2026-12-29 16:57:42",
+      "pages": ["accelerated_new.php"]
+    },
+    {
+      "id": 90022,
+      "customer": "Valen R.",
+      "model": "CSP3",
+      "status": "Quality Control",
+      "Last Modified Time": "2026-12-31 10:41:22",
+      "pages": ["fastship_new.php"]
+    },
+    {
+      "id": 90023,
+      "customer": "Wynn S.",
+      "model": "SEWE300B",
+      "status": "Quality Control",
+      "Last Modified Time": "2026-12-31 17:27:01",
+      "pages": ["amp_orders_new.php"]
+    },
+    {
+      "id": 90024,
+      "customer": "Yael M.",
+      "model": "SE84UFO2.1",
+      "status": "Quality Control",
+      "Last Modified Time": "2026-12-31 17:28:49",
+      "pages": ["amp_orders_new.php"]
+    },
+    {
+      "id": 90025,
+      "customer": "Zion M.",
+      "model": "SE34I.6",
+      "status": "Quality Control",
+      "Last Modified Time": "2026-12-31 17:29:02",
+      "pages": ["amp_orders_new.php"]
+    },
+    {
+      "id": 90026,
+      "customer": "Arden B.",
+      "model": "SE84UFO25",
+      "status": "Quality Control",
+      "Last Modified Time": "2026-12-31 17:29:20",
+      "pages": ["amp_orders_new.php"]
+    },
+    {
+      "id": 90027,
+      "customer": "Brook N.",
+      "model": "DYNAGRID-JR",
+      "status": "Packing & Shipping Dept.",
+      "Last Modified Time": "2026-12-30 14:46:56",
+      "pages": ["in_shipping.php"]
+    },
+    {
+      "id": 90028,
+      "customer": "Cedar K.",
+      "model": "DYNAGRID-JR",
+      "status": "Packing & Shipping Dept.",
+      "Last Modified Time": "2026-12-30 15:10:52",
+      "pages": ["in_shipping.php"]
+    },
+    {
+      "id": 90029,
+      "customer": "Dell P.",
+      "model": "ZSTAGE",
+      "status": "Packed",
+      "Last Modified Time": "2026-12-31 12:45:35",
+      "pages": ["all_orders_packed.php"]
+    },
+    {
+      "id": 90030,
+      "customer": "Emery L.",
+      "model": "ZAFP",
+      "status": "In final finishing",
+      "Last Modified Time": "2026-12-22 14:55:19",
+      "pages": ["fastship_new.php"]
+    }
+  ]
+}
