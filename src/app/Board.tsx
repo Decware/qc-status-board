@@ -99,6 +99,10 @@ export default function Board() {
     async function load() {
       try {
         const response = await fetch("/api/board", { cache: "no-store" });
+        if (response.status === 401) {
+          window.location.reload();
+          return;
+        }
         if (!response.ok) throw new Error(`Board request failed (${response.status})`);
         const payload = (await response.json()) as BoardPayload;
         if (!cancelled) {
