@@ -74,7 +74,7 @@ function Column({
         <h2>{title}</h2>
         <span>{cards.length}</span>
       </header>
-      <div className={`stack ${cards.length > 12 ? " denser" : cards.length > 6 ? " dense" : ""}`}>
+      <div className={`stack ${cards.length > 12 ? " densest" : cards.length > 8 ? " denser" : cards.length > 4 ? " dense" : ""}`}>
         {cards.length === 0 ? <p className="empty">None waiting</p> : null}
         {cards.map((card) => (
           <Card key={card.id} card={card} now={now} compact={cards.length > 6} />
