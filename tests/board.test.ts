@@ -3,7 +3,7 @@ import { describe, it } from "node:test";
 import { applyObservation } from "../src/lib/history.ts";
 import { assertSafeUrl, urlHasDeleteParam } from "../src/lib/guard.ts";
 import { boardGroup, isPhilStatus, shortCustomerName } from "../src/lib/statuses.ts";
-import { businessMs, parseServerStamp, TWO_BUSINESS_DAYS_MS, zonedTimeToUtc } from "../src/lib/time.ts";
+import { businessMs, elapsedClock, parseServerStamp, TWO_BUSINESS_DAYS_MS, zonedTimeToUtc } from "../src/lib/time.ts";
 import { urgencyAt } from "../src/lib/urgency.ts";
 
 function chicago(y: number, m: number, d: number, hh = 0, mm = 0, ss = 0): Date {
@@ -15,6 +15,30 @@ describe("timezone", () => {
     const parsed = parseServerStamp("2026-12-31 17:29:02");
     assert.ok(parsed);
     assert.equal(parsed.toISOString(), "2026-12-31T22:29:02.000Z");
+  });
+});
+
+describe("analog elapsed clock", () => {
+  it("maps elapsed hours and minutes onto hands and keeps the day count", () => {
+    const clock = elapsedClock(((16 * 24 + 8) * 60 + 45) * 60 * 1000);
+    assert.equal(clock.days, 16);
+    assert.equal(clock.hours, 8);
+    assert.equal(clock.minutes, 45);
+    assert.equal(clock.daysText, "16 days");
+    assert.equal(clock.hourAngle, (8 + 45 / 60) * 30);
+    assert.equal(clock.minuteAngle, 45 * 6);
+    assert.equal(clock.label, "16 days, 8 hours, 45 minutes");
+  });
+
+  it("places noon and midnight on the same hour-hand angle", () => {
+    assert.equal(elapsedClock(0).hourAngle, 0);
+    assert.equal(elapsedClock(12 * 60 * 60 * 1000).hourAngle, 0);
+    assert.equal(elapsedClock(3 * 60 * 60 * 1000).minuteAngle, 0);
+  });
+
+  it("writes one day in the singular", () => {
+    const clock = elapsedClock(((1 * 24 + 4) * 60 + 12) * 60 * 1000);
+    assert.equal(clock.daysText, "1 day");
   });
 });
 

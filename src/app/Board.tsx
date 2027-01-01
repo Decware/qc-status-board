@@ -1,7 +1,8 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
-import { formatChicago, formatElapsed } from "@/lib/time";
+import AnalogClock from "./AnalogClock";
+import { formatChicago } from "@/lib/time";
 import { urgencyAt } from "@/lib/urgency";
 
 type BoardCard = {
@@ -37,7 +38,7 @@ function Card({
 }) {
   const since = new Date(card.statusSince);
   const urgency = urgencyAt(since, now);
-  const elapsed = formatElapsed(now.getTime() - since.getTime());
+  const clockColor = urgency.flash ? "#fff" : urgency.color;
   return (
     <article
       className={`card ${compact ? "compact" : ""} ${urgency.flash ? "flash" : ""}`}
@@ -53,9 +54,7 @@ function Card({
       </div>
       <div className="model">{card.model}</div>
       {showStatus ? <div className="status">{card.status}</div> : null}
-      <div className="clock" style={{ color: urgency.flash ? "#fff" : urgency.color }}>
-        {elapsed}
-      </div>
+      <AnalogClock elapsedMs={now.getTime() - since.getTime()} color={clockColor} />
     </article>
   );
 }
@@ -75,7 +74,7 @@ function Column({
         <h2>{title}</h2>
         <span>{cards.length}</span>
       </header>
-      <div className={`stack ${cards.length > 12 ? " denser" : cards.length > 6 ? " dense" : ""}`}>
+      <div className={`stack ${cards.length > 12 ? " densest" : cards.length > 8 ? " denser" : cards.length > 4 ? " dense" : ""}`}>
         {cards.length === 0 ? <p className="empty">None waiting</p> : null}
         {cards.map((card) => (
           <Card key={card.id} card={card} now={now} compact={cards.length > 6} />
@@ -100,6 +99,10 @@ export default function Board() {
     async function load() {
       try {
         const response = await fetch("/api/board", { cache: "no-store" });
+        if (response.status === 401) {
+          window.location.reload();
+          return;
+        }
         if (!response.ok) throw new Error(`Board request failed (${response.status})`);
         const payload = (await response.json()) as BoardPayload;
         if (!cancelled) {
@@ -135,7 +138,7 @@ export default function Board() {
         <div className="meta">
           <div>Last synced {synced}</div>
           <div>{board?.sampleMode ? "Sample data" : "Live orders"}</div>
-          <div>{formatChicago(now)}</div>
+          <div>{formatChicago(now, { seconds: false })}</div>
         </div>
       </header>
 
