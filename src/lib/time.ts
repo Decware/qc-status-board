@@ -130,6 +130,8 @@ export type ElapsedClock = {
   days: number;
   hours: number;
   minutes: number;
+  daysText: string;
+  timeText: string;
   hourAngle: number;
   minuteAngle: number;
   label: string;
@@ -146,10 +148,13 @@ export function elapsedClock(ms: number): ElapsedClock {
   const dayLabel = days === 1 ? "1 day" : `${days} days`;
   const hourLabel = hours === 1 ? "1 hour" : `${hours} hours`;
   const minuteLabel = minutes === 1 ? "1 minute" : `${minutes} minutes`;
+  const pad = (n: number) => String(n).padStart(2, "0");
   return {
     days,
     hours,
     minutes,
+    daysText: dayLabel,
+    timeText: `${pad(hours)}:${pad(minutes)}`,
     hourAngle,
     minuteAngle,
     label: `${dayLabel}, ${hourLabel}, ${minuteLabel}`,

@@ -24,6 +24,8 @@ describe("analog elapsed clock", () => {
     assert.equal(clock.days, 16);
     assert.equal(clock.hours, 8);
     assert.equal(clock.minutes, 45);
+    assert.equal(clock.daysText, "16 days");
+    assert.equal(clock.timeText, "08:45");
     assert.equal(clock.hourAngle, (8 + 45 / 60) * 30);
     assert.equal(clock.minuteAngle, 45 * 6);
     assert.equal(clock.label, "16 days, 8 hours, 45 minutes");
@@ -33,6 +35,12 @@ describe("analog elapsed clock", () => {
     assert.equal(elapsedClock(0).hourAngle, 0);
     assert.equal(elapsedClock(12 * 60 * 60 * 1000).hourAngle, 0);
     assert.equal(elapsedClock(3 * 60 * 60 * 1000).minuteAngle, 0);
+  });
+
+  it("writes one day in the singular and pads hours and minutes", () => {
+    const clock = elapsedClock(((1 * 24 + 4) * 60 + 12) * 60 * 1000);
+    assert.equal(clock.daysText, "1 day");
+    assert.equal(clock.timeText, "04:12");
   });
 });
 

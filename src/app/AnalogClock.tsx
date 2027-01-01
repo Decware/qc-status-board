@@ -47,7 +47,10 @@ export default function AnalogClock({
         />
         <circle className="analog-pin" cx="50" cy="50" r="3.2" />
       </svg>
-      <div className="clock-days">{clock.days}d</div>
+      <div className="clock-readout">
+        <div className="clock-days">{clock.daysText}</div>
+        <div className="clock-time">{clock.timeText}</div>
+      </div>
     </div>
   );
 }
