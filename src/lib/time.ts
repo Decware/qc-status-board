@@ -71,7 +71,8 @@ export function parseServerStamp(stamp: string | null | undefined, timeZone = SE
   );
 }
 
-export function formatChicago(date: Date): string {
+export function formatChicago(date: Date, options?: { seconds?: boolean }): string {
+  const showSeconds = options?.seconds ?? true;
   return new Intl.DateTimeFormat("en-US", {
     timeZone: DISPLAY_TZ,
     weekday: "short",
@@ -79,7 +80,7 @@ export function formatChicago(date: Date): string {
     day: "numeric",
     hour: "numeric",
     minute: "2-digit",
-    second: "2-digit",
+    ...(showSeconds ? { second: "2-digit" as const } : {}),
     hour12: true,
   }).format(date) + " CT";
 }
@@ -123,4 +124,34 @@ export function formatElapsed(ms: number): string {
   const seconds = total % 60;
   const pad = (n: number) => String(n).padStart(2, "0");
   return `${days}d ${pad(hours)}:${pad(minutes)}:${pad(seconds)}`;
+}
+
+export type ElapsedClock = {
+  days: number;
+  hours: number;
+  minutes: number;
+  hourAngle: number;
+  minuteAngle: number;
+  label: string;
+};
+
+export function elapsedClock(ms: number): ElapsedClock {
+  const totalSeconds = Math.max(0, ms / 1000);
+  const days = Math.floor(totalSeconds / 86400);
+  const hours = Math.floor((totalSeconds % 86400) / 3600);
+  const minutes = Math.floor((totalSeconds % 3600) / 60);
+  const seconds = totalSeconds % 60;
+  const hourAngle = ((hours % 12) + minutes / 60 + seconds / 3600) * 30;
+  const minuteAngle = (minutes + seconds / 60) * 6;
+  const dayLabel = days === 1 ? "1 day" : `${days} days`;
+  const hourLabel = hours === 1 ? "1 hour" : `${hours} hours`;
+  const minuteLabel = minutes === 1 ? "1 minute" : `${minutes} minutes`;
+  return {
+    days,
+    hours,
+    minutes,
+    hourAngle,
+    minuteAngle,
+    label: `${dayLabel}, ${hourLabel}, ${minuteLabel}`,
+  };
 }

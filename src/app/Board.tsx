@@ -1,7 +1,8 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
-import { formatChicago, formatElapsed } from "@/lib/time";
+import AnalogClock from "./AnalogClock";
+import { formatChicago } from "@/lib/time";
 import { urgencyAt } from "@/lib/urgency";
 
 type BoardCard = {
@@ -37,7 +38,7 @@ function Card({
 }) {
   const since = new Date(card.statusSince);
   const urgency = urgencyAt(since, now);
-  const elapsed = formatElapsed(now.getTime() - since.getTime());
+  const clockColor = urgency.flash ? "#fff" : urgency.color;
   return (
     <article
       className={`card ${compact ? "compact" : ""} ${urgency.flash ? "flash" : ""}`}
@@ -53,9 +54,7 @@ function Card({
       </div>
       <div className="model">{card.model}</div>
       {showStatus ? <div className="status">{card.status}</div> : null}
-      <div className="clock" style={{ color: urgency.flash ? "#fff" : urgency.color }}>
-        {elapsed}
-      </div>
+      <AnalogClock elapsedMs={now.getTime() - since.getTime()} color={clockColor} />
     </article>
   );
 }
@@ -135,7 +134,7 @@ export default function Board() {
         <div className="meta">
           <div>Last synced {synced}</div>
           <div>{board?.sampleMode ? "Sample data" : "Live orders"}</div>
-          <div>{formatChicago(now)}</div>
+          <div>{formatChicago(now, { seconds: false })}</div>
         </div>
       </header>
 
