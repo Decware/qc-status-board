@@ -12,6 +12,7 @@ export default function AnalogClock({
   const clock = elapsedClock(elapsedMs);
   return (
     <div className="clock" style={{ color }} aria-label={clock.label}>
+      <div className="clock-days">{clock.daysText}</div>
       <svg className="analog" viewBox="0 0 100 100" role="img" aria-hidden="true">
         <circle className="analog-face" cx="50" cy="50" r="46" />
         {TICKS.map((tick) => {
@@ -47,10 +48,6 @@ export default function AnalogClock({
         />
         <circle className="analog-pin" cx="50" cy="50" r="3.2" />
       </svg>
-      <div className="clock-readout">
-        <div className="clock-days">{clock.daysText}</div>
-        <div className="clock-time">{clock.timeText}</div>
-      </div>
     </div>
   );
 }

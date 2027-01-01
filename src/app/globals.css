@@ -198,8 +198,8 @@ h1 {
 }
 
 .analog {
-  width: clamp(3.1rem, 5.2vw, 4.4rem);
-  height: clamp(3.1rem, 5.2vw, 4.4rem);
+  width: clamp(3.4rem, 5.6vw, 4.8rem);
+  height: clamp(3.4rem, 5.6vw, 4.8rem);
   flex: 0 0 auto;
   overflow: visible;
 }
@@ -239,26 +239,12 @@ h1 {
   fill: currentColor;
 }
 
-.clock-readout {
-  display: flex;
-  flex-direction: column;
-  gap: 0.08rem;
-  min-width: 0;
-}
-
 .clock-days {
-  font-size: clamp(1.05rem, 1.7vw, 1.5rem);
+  font-size: clamp(1.55rem, 2.6vw, 2.35rem);
   font-weight: 800;
   letter-spacing: 0.02em;
   line-height: 1;
-}
-
-.clock-time {
-  font-variant-numeric: tabular-nums;
-  font-size: clamp(1.7rem, 2.8vw, 2.6rem);
-  font-weight: 800;
-  letter-spacing: 0.03em;
-  line-height: 1;
+  white-space: nowrap;
 }
 
 .compact {
@@ -267,9 +253,8 @@ h1 {
 }
 
 .compact .who { font-size: 1.15rem; }
-.compact .analog { width: 2.7rem; height: 2.7rem; }
-.compact .clock-days { font-size: 1.05rem; }
-.compact .clock-time { font-size: 1.55rem; }
+.compact .analog { width: 2.9rem; height: 2.9rem; }
+.compact .clock-days { font-size: 1.35rem; }
 .compact .model,
 .compact .status,
 .compact .order { font-size: 0.88rem; }
@@ -281,14 +266,12 @@ h1 {
 }
 
 .stack.dense .compact .who { font-size: clamp(1.05rem, 1.4vw, 1.35rem); }
-.stack.dense .compact .analog { width: clamp(2.6rem, 3.6vw, 3.3rem); height: clamp(2.6rem, 3.6vw, 3.3rem); }
-.stack.dense .compact .clock-days { font-size: clamp(1rem, 1.4vw, 1.3rem); }
-.stack.dense .compact .clock-time { font-size: clamp(1.45rem, 2.1vw, 1.95rem); }
+.stack.dense .compact .analog { width: clamp(2.8rem, 3.8vw, 3.5rem); height: clamp(2.8rem, 3.8vw, 3.5rem); }
+.stack.dense .compact .clock-days { font-size: clamp(1.25rem, 1.8vw, 1.7rem); }
 
 .stack.denser .compact .who { font-size: clamp(0.95rem, 1.2vw, 1.2rem); }
-.stack.denser .compact .analog { width: clamp(2.2rem, 3vw, 2.8rem); height: clamp(2.2rem, 3vw, 2.8rem); }
-.stack.denser .compact .clock-days { font-size: clamp(0.95rem, 1.2vw, 1.15rem); }
-.stack.denser .compact .clock-time { font-size: clamp(1.25rem, 1.8vw, 1.65rem); }
+.stack.denser .compact .analog { width: clamp(2.4rem, 3.2vw, 3rem); height: clamp(2.4rem, 3.2vw, 3rem); }
+.stack.denser .compact .clock-days { font-size: clamp(1.15rem, 1.6vw, 1.5rem); }
 .stack.denser .compact .model,
 .stack.denser .compact .order { font-size: 0.88rem; opacity: 1; }
 
@@ -309,9 +292,8 @@ h1 {
 }
 
 .secondary .compact .who { font-size: 1.1rem; }
-.secondary .compact .analog { width: 2.6rem; height: 2.6rem; }
-.secondary .compact .clock-days { font-size: 1rem; }
-.secondary .compact .clock-time { font-size: 1.45rem; }
+.secondary .compact .analog { width: 2.8rem; height: 2.8rem; }
+.secondary .compact .clock-days { font-size: 1.25rem; }
 .secondary .compact .model,
 .secondary .compact .status,
 .secondary .compact .order { font-size: 0.85rem; }
